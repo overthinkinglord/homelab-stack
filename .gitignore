@@ -1,0 +1,10 @@
+# Secrets
+.env
+*.env
+
+# Traefik SSL certs
+traefik/acme.json
+
+# System files
+.DS_Store
+*.log
