@@ -1,0 +1,29 @@
+api:
+  dashboard: true
+
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+  websecure:
+    address: ":443"
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: herr.shtelmakh@gmail.com
+      storage: /acme.json
+      dnsChallenge:
+        provider: duckdns
+        delayBeforeCheck: 30
+
+providers:
+  docker:
+    exposedByDefault: false
+
+log:
+  level: INFO
