@@ -24,6 +24,13 @@ certificatesResolvers:
 providers:
   docker:
     exposedByDefault: false
+    network: proxy
 
 log:
   level: INFO
+
+metrics:
+  prometheus:
+    addEntryPointsLabels: true
+    addServicesLabels: true
+    addRoutersLabels: true
