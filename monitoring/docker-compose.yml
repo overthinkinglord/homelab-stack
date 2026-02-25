@@ -16,6 +16,7 @@ services:
       - "traefik.http.routers.prometheus.tls=true"
       - "traefik.http.routers.prometheus.service=prometheus"
       - "traefik.http.services.prometheus.loadbalancer.server.port=9090"
+      - "com.centurylinklabs.watchtower.enable=true"
 
   node-exporter:
     image: prom/node-exporter:latest
@@ -40,6 +41,7 @@ services:
       - "traefik.http.routers.grafana.tls=true"
       - "traefik.http.routers.grafana.service=grafana"
       - "traefik.http.services.grafana.loadbalancer.server.port=3000"
+      - "com.centurylinklabs.watchtower.enable=true"
 
   uptime-kuma:
     image: louislam/uptime-kuma:latest
@@ -58,6 +60,7 @@ services:
       - "traefik.http.routers.uptime.service=uptime"
       - "traefik.http.services.uptime.loadbalancer.server.port=3001"
       - "traefik.http.services.uptime.loadbalancer.passHostHeader=true"
+      - "com.centurylinklabs.watchtower.enable=true"
 
 volumes:
   prometheus_data:
